@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuickPDF</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1 class="title">QuickPDF</h1>
+        <p class="subtitle">Client-side PDF tools. Files never leave your device.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="grid" aria-label="PDF tools">
+        <article class="card" aria-label="PDF to images">
+          <h2>PDF → Images</h2>
+          <p class="hint">Converts each page to an image.</p>
+
+          <form id="pdfToImagesForm" class="form">
+            <label class="field">
+              <span class="label">PDF file</span>
+              <input id="pdfToImagesFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Format</span>
+                <select id="pdfToImagesFormat">
+                  <option value="image/png">PNG</option>
+                  <option value="image/jpeg">JPG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Quality (JPG/WebP)</span>
+                <input id="pdfToImagesQuality" type="number" min="0.1" max="1" step="0.05" value="0.92" />
+              </label>
+
+              <label class="field">
+                <span class="label">Scale</span>
+                <input id="pdfToImagesScale" type="number" min="1" max="4" step="0.25" value="2" />
+              </label>
+            </div>
+
+            <button class="btn" type="submit">Convert</button>
+            <div class="status" id="pdfToImagesStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="pdfToImagesOutput"></div>
+          </form>
+        </article>
+
+        <article class="card" aria-label="Images to PDF">
+          <h2>Images → PDF</h2>
+          <p class="hint">Creates a PDF with one image per page.</p>
+
+          <form id="imagesToPdfForm" class="form">
+            <label class="field">
+              <span class="label">Images</span>
+              <input id="imagesToPdfFiles" type="file" accept="image/*" multiple required />
+            </label>
+
+            <button class="btn" type="submit">Create PDF</button>
+            <div class="status" id="imagesToPdfStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="imagesToPdfOutput"></div>
+          </form>
+        </article>
+
+        <article class="card" aria-label="Remove pages">
+          <h2>Remove Pages</h2>
+          <p class="hint">Removes pages by number, e.g. <strong>2,4-6</strong>.</p>
+
+          <form id="removePagesForm" class="form">
+            <label class="field">
+              <span class="label">PDF file</span>
+              <input id="removePagesFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <label class="field">
+              <span class="label">Pages to remove (1-based)</span>
+              <input id="removePagesRange" type="text" placeholder="e.g. 2,4-6" required />
+            </label>
+
+            <button class="btn" type="submit">Remove</button>
+            <div class="status" id="removePagesStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="removePagesOutput"></div>
+          </form>
+        </article>
+
+        <article class="card" aria-label="Add pages">
+          <h2>Add Pages (Merge)</h2>
+          <p class="hint">Appends pages from a second PDF to the first.</p>
+
+          <form id="mergePdfsForm" class="form">
+            <label class="field">
+              <span class="label">Base PDF</span>
+              <input id="mergeBaseFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <label class="field">
+              <span class="label">PDF to append</span>
+              <input id="mergeAppendFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <button class="btn" type="submit">Merge</button>
+            <div class="status" id="mergePdfsStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="mergePdfsOutput"></div>
+          </form>
+        </article>
+
+        <article class="card" aria-label="Write on PDF">
+          <h2>Write / Overwrite Text</h2>
+          <p class="hint">Adds text at coordinates (origin is bottom-left).</p>
+
+          <form id="writePdfForm" class="form">
+            <label class="field">
+              <span class="label">PDF file</span>
+              <input id="writePdfFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Page</span>
+                <input id="writePdfPage" type="number" min="1" step="1" value="1" required />
+              </label>
+
+              <label class="field">
+                <span class="label">Font size</span>
+                <input id="writePdfFontSize" type="number" min="6" max="96" step="1" value="18" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label">Text</span>
+              <input id="writePdfText" type="text" placeholder="Type text to place on the PDF" required />
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">X</span>
+                <input id="writePdfX" type="number" step="1" value="72" required />
+              </label>
+              <label class="field">
+                <span class="label">Y</span>
+                <input id="writePdfY" type="number" step="1" value="720" required />
+              </label>
+            </div>
+
+            <label class="check">
+              <input id="writePdfWhiteout" type="checkbox" />
+              <span>Overwrite (white-out rectangle behind text)</span>
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">White-out width</span>
+                <input id="writePdfWhiteoutW" type="number" min="0" step="1" value="200" />
+              </label>
+              <label class="field">
+                <span class="label">White-out height</span>
+                <input id="writePdfWhiteoutH" type="number" min="0" step="1" value="28" />
+              </label>
+            </div>
+
+            <button class="btn" type="submit">Apply</button>
+            <div class="status" id="writePdfStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="writePdfOutput"></div>
+          </form>
+        </article>
+
+        <article class="card" aria-label="OCR PDF">
+          <h2>OCR (PDF → Text)</h2>
+          <p class="hint">Renders pages then runs OCR in your browser.</p>
+
+          <form id="ocrPdfForm" class="form">
+            <label class="field">
+              <span class="label">PDF file</span>
+              <input id="ocrPdfFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Language</span>
+                <select id="ocrLanguage">
+                  <option value="eng">English (eng)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Pages (1-based)</span>
+                <input id="ocrPages" type="text" value="1" placeholder="e.g. 1-3 or 1,5" />
+              </label>
+
+              <label class="field">
+                <span class="label">Scale</span>
+                <input id="ocrScale" type="number" min="1" max="4" step="0.25" value="2" />
+              </label>
+            </div>
+
+            <button class="btn" type="submit">Run OCR</button>
+            <div class="status" id="ocrStatus" role="status" aria-live="polite"></div>
+
+            <label class="field">
+              <span class="label">Extracted text</span>
+              <textarea id="ocrText" rows="8" spellcheck="false" placeholder="OCR output will appear here..."></textarea>
+            </label>
+
+            <div class="output" id="ocrOutput"></div>
+          </form>
+        </article>
+      </section>
+
+      <section class="note" aria-label="Privacy note">
+        <strong>Privacy:</strong> QuickPDF runs completely in your browser. Your PDFs/images are processed locally and are not uploaded anywhere.
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>
+          Built with <a href="https://pdf-lib.js.org/" target="_blank" rel="noreferrer">pdf-lib</a>,
+          <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noreferrer">pdf.js</a>, and
+          <a href="https://tesseract.projectnaptha.com/" target="_blank" rel="noreferrer">Tesseract.js</a>.
+        </small>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
