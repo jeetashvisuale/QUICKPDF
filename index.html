@@ -8,9 +8,18 @@
   </head>
   <body>
     <header class="header">
-      <div class="container">
-        <h1 class="title">QuickPDF</h1>
-        <p class="subtitle">Client-side PDF tools. Files never leave your device.</p>
+      <div class="container headerInner">
+        <div class="brand" aria-label="QuickPDF">
+          <div class="logo" aria-hidden="true">
+            <span class="logoMark">Q</span>
+          </div>
+          <div class="brandText">
+            <h1 class="title">QuickPDF</h1>
+            <p class="subtitle">Private, client-side PDF tools you can share.</p>
+          </div>
+        </div>
+
+        <p class="subnote">Everything runs locally in your browser — your files never get uploaded.</p>
       </div>
     </header>
 
@@ -69,6 +78,68 @@
           </form>
         </article>
 
+        <article class="card" aria-label="Compress PDF">
+          <h2>Compress PDF</h2>
+          <p class="hint">Rebuilds pages as compressed images (best for scanned PDFs).</p>
+
+          <form id="compressPdfForm" class="form">
+            <label class="field">
+              <span class="label">PDF file</span>
+              <input id="compressPdfFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <label class="field">
+              <span class="label">Compression level</span>
+              <select id="compressPdfLevel">
+                <option value="light">Light (better quality)</option>
+                <option value="medium" selected>Medium</option>
+                <option value="strong">Strong (smaller file)</option>
+              </select>
+            </label>
+
+            <button class="btn" type="submit">Compress</button>
+            <div class="status" id="compressPdfStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="compressPdfOutput"></div>
+          </form>
+        </article>
+
+        <article class="card" aria-label="PDF to Word">
+          <h2>PDF → Word</h2>
+          <p class="hint">Extracts text and downloads a Word file (text-only).</p>
+
+          <form id="pdfToWordForm" class="form">
+            <label class="field">
+              <span class="label">PDF file</span>
+              <input id="pdfToWordFile" type="file" accept="application/pdf" required />
+            </label>
+
+            <button class="btn" type="submit">Convert</button>
+            <div class="status" id="pdfToWordStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="pdfToWordOutput"></div>
+          </form>
+        </article>
+
+        <article class="card" aria-label="Word to PDF">
+          <h2>Word → PDF</h2>
+          <p class="hint">Converts DOCX text into a PDF (formatting is simplified).</p>
+
+          <form id="wordToPdfForm" class="form">
+            <label class="field">
+              <span class="label">DOCX file</span>
+              <input
+                id="wordToPdfFile"
+                type="file"
+                accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                required
+              />
+            </label>
+
+            <button class="btn" type="submit">Convert</button>
+            <div class="status" id="wordToPdfStatus" role="status" aria-live="polite"></div>
+            <div class="output" id="wordToPdfOutput"></div>
+          </form>
+        </article>
+
         <article class="card" aria-label="Remove pages">
           <h2>Remove Pages</h2>
           <p class="hint">Removes pages by number, e.g. <strong>2,4-6</strong>.</p>
@@ -108,66 +179,6 @@
             <button class="btn" type="submit">Merge</button>
             <div class="status" id="mergePdfsStatus" role="status" aria-live="polite"></div>
             <div class="output" id="mergePdfsOutput"></div>
-          </form>
-        </article>
-
-        <article class="card" aria-label="Write on PDF">
-          <h2>Write / Overwrite Text</h2>
-          <p class="hint">Adds text at coordinates (origin is bottom-left).</p>
-
-          <form id="writePdfForm" class="form">
-            <label class="field">
-              <span class="label">PDF file</span>
-              <input id="writePdfFile" type="file" accept="application/pdf" required />
-            </label>
-
-            <div class="row">
-              <label class="field">
-                <span class="label">Page</span>
-                <input id="writePdfPage" type="number" min="1" step="1" value="1" required />
-              </label>
-
-              <label class="field">
-                <span class="label">Font size</span>
-                <input id="writePdfFontSize" type="number" min="6" max="96" step="1" value="18" required />
-              </label>
-            </div>
-
-            <label class="field">
-              <span class="label">Text</span>
-              <input id="writePdfText" type="text" placeholder="Type text to place on the PDF" required />
-            </label>
-
-            <div class="row">
-              <label class="field">
-                <span class="label">X</span>
-                <input id="writePdfX" type="number" step="1" value="72" required />
-              </label>
-              <label class="field">
-                <span class="label">Y</span>
-                <input id="writePdfY" type="number" step="1" value="720" required />
-              </label>
-            </div>
-
-            <label class="check">
-              <input id="writePdfWhiteout" type="checkbox" />
-              <span>Overwrite (white-out rectangle behind text)</span>
-            </label>
-
-            <div class="row">
-              <label class="field">
-                <span class="label">White-out width</span>
-                <input id="writePdfWhiteoutW" type="number" min="0" step="1" value="200" />
-              </label>
-              <label class="field">
-                <span class="label">White-out height</span>
-                <input id="writePdfWhiteoutH" type="number" min="0" step="1" value="28" />
-              </label>
-            </div>
-
-            <button class="btn" type="submit">Apply</button>
-            <div class="status" id="writePdfStatus" role="status" aria-live="polite"></div>
-            <div class="output" id="writePdfOutput"></div>
           </form>
         </article>
 
@@ -231,6 +242,7 @@
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
